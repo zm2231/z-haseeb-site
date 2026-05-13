@@ -57,21 +57,55 @@ export function Desktop() {
 
   return (
     <div className="relative w-full h-screen overflow-hidden" onClick={goHome}>
-      {/* Wallpaper — deep purple/blue like Pranav's */}
+      {/* Wallpaper — dark mesh gradient, professional/AI aesthetic */}
       <div className="absolute inset-0" style={{
-        background: "linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%)"
+        background: "radial-gradient(ellipse 80% 60% at 20% 30%, #1a0533 0%, transparent 60%), radial-gradient(ellipse 60% 80% at 80% 70%, #0c1a3d 0%, transparent 60%), radial-gradient(ellipse 100% 100% at 50% 50%, #080818 0%, #0a0a1a 100%)"
       }} />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_20%_-10%,rgba(120,40,220,0.35),transparent)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_80%_110%,rgba(30,80,200,0.25),transparent)]" />
+      {/* Accent glows */}
+      <div className="absolute inset-0" style={{
+        background: "radial-gradient(ellipse 40% 40% at 15% 50%, rgba(94,92,230,0.18) 0%, transparent 70%), radial-gradient(ellipse 35% 35% at 85% 30%, rgba(191,90,242,0.12) 0%, transparent 70%), radial-gradient(ellipse 30% 30% at 60% 85%, rgba(10,132,255,0.1) 0%, transparent 70%)"
+      }} />
+      {/* Subtle noise grain */}
+      <div className="absolute inset-0 opacity-[0.03]" style={{
+        backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E")`,
+        backgroundRepeat: "repeat",
+        backgroundSize: "128px 128px"
+      }} />
 
       <MenuBar />
 
       {/* Desktop greeting */}
       {windows.length === 0 && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none">
-          <h1 className="text-5xl font-bold text-white/90 tracking-tight mb-3">Zain Haseeb</h1>
-          <p className="text-white/40 text-lg font-light">Builder · Writer · Thinker</p>
-          <p className="text-white/20 text-sm mt-8">Click an icon in the dock to explore</p>
+        <div className="absolute inset-0 flex flex-col items-center justify-center select-none pl-[76px]">
+          <div className="text-center max-w-xl px-8">
+            {/* Avatar */}
+            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#5E5CE6] to-[#BF5AF2] flex items-center justify-center text-white text-3xl font-bold shadow-2xl shadow-[#5E5CE6]/30 mx-auto mb-6 pointer-events-none">
+              Z
+            </div>
+
+            <h1 className="text-5xl font-bold text-white tracking-tight mb-3 pointer-events-none">Zain Haseeb</h1>
+            <p className="text-white/50 text-lg font-light mb-8 pointer-events-none">Product & Strategy · GM Fleet · StrAItegy Hub</p>
+
+            {/* Quick-open buttons */}
+            <div className="flex items-center justify-center gap-3 flex-wrap">
+              {[
+                { label: "About",    type: "about"    as const, icon: "👤" },
+                { label: "Writing",  type: "writing"  as const, icon: "📝" },
+                { label: "Projects", type: "projects" as const, icon: "📁" },
+              ].map(({ label, type, icon }) => (
+                <button
+                  key={label}
+                  onClick={(e) => { e.stopPropagation(); open(type); }}
+                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white/50 hover:text-white/80 text-sm transition-all duration-200 cursor-pointer"
+                >
+                  <span>{icon}</span>
+                  <span>{label}</span>
+                </button>
+              ))}
+            </div>
+
+            <p className="text-white/20 text-xs mt-8 tracking-widest uppercase pointer-events-none">or click an icon in the dock</p>
+          </div>
         </div>
       )}
 

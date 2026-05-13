@@ -1,7 +1,6 @@
 "use client";
 
-import { Mail } from "lucide-react";
-import { XIcon, GitHubIcon, LinkedInIcon } from "./SocialIcons";
+import { XIcon, GitHubIcon, LinkedInIcon, SubstackIcon } from "./SocialIcons";
 import { AppIcon } from "./AppIcon";
 import { useWindows, WindowType } from "@/context/WindowContext";
 
@@ -14,10 +13,10 @@ const APPS: { id: string; type: WindowType; label: string }[] = [
 ];
 
 const SOCIALS = [
-  { id: "twitter",  Icon: XIcon,        label: "Twitter / X", url: "https://twitter.com/YOUR_HANDLE"     },
-  { id: "linkedin", Icon: LinkedInIcon, label: "LinkedIn",    url: "https://linkedin.com/in/YOUR_HANDLE" },
-  { id: "github",   Icon: GitHubIcon,   label: "GitHub",      url: "https://github.com/YOUR_HANDLE"      },
-  { id: "email",    Icon: Mail,         label: "Email",       url: "mailto:you@example.com"              },
+  { id: "twitter",   Icon: XIcon,        label: "StrAItegy Hub", url: "https://x.com/StrAItegyHub"         },
+  { id: "substack",  Icon: SubstackIcon, label: "Newsletter",    url: "https://straitegyhub.substack.com"  },
+  { id: "github",    Icon: GitHubIcon,   label: "GitHub",        url: "https://github.com/quoxientzero"    },
+  { id: "linkedin",  Icon: LinkedInIcon, label: "LinkedIn",      url: "https://linkedin.com/in/zainhaseeb" },
 ];
 
 interface Props {
