@@ -76,7 +76,7 @@ export function Desktop() {
 
       {/* Desktop greeting */}
       {windows.length === 0 && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center select-none pl-[76px]">
+        <div className="absolute inset-0 flex flex-col items-center justify-center select-none pl-[76px] z-10">
           <div className="text-center max-w-xl px-8">
             {/* Avatar */}
             <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#5E5CE6] to-[#BF5AF2] flex items-center justify-center text-white text-3xl font-bold shadow-2xl shadow-[#5E5CE6]/30 mx-auto mb-6 pointer-events-none">
